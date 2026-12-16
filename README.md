@@ -1,91 +1,141 @@
-# 🛍️ SaqibKart — Modern MERN Stack E-Commerce Platform
+# SAQIBKART
 
-<p align="center">
-  <strong>A modern, full-stack online shopping platform built for a smooth and convenient shopping experience.</strong>
-</p>
+### Modern Full-Stack E-Commerce Platform
 
-<p align="center">
-  <a href="https://ecommercesaqibkart.onrender.com/">🌐 Live Website</a> •
-  <a href="https://github.com/SaqibAnwar56/saqibkart-ecommerce">💻 GitHub Repository</a>
-</p>
+\<p align="center">
+&#x20; \<strong>A modern online shopping platform built with MongoDB, Express.js, React.js and Node.js.\</strong>
+\</p>
+
+\<p align="center">
+&#x20; \<a href="[https://ecommercesaqibkart.onrender.com/](https://ecommercesaqibkart.onrender.com/)">\<strong>🌐 LIVE DEMO\</strong>\</a>
+&#x20; \&nbsp; • \&nbsp;
+&#x20; \<a href="[https://github.com/SaqibAnwar56/saqibkart-ecommerce](https://github.com/SaqibAnwar56/saqibkart-ecommerce)">\<strong>💻 SOURCE CODE\</strong>\</a>
+\</p>
+
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Project-SaqibKart-2563EB?style=for-the-badge](https://img.shields.io/badge/Project-SaqibKart-2563EB?style=for-the-badge)" alt="SaqibKart"/>
+&#x20; \<img src="[https://img.shields.io/badge/Stack-MERN-16A34A?style=for-the-badge](https://img.shields.io/badge/Stack-MERN-16A34A?style=for-the-badge)" alt="MERN Stack"/>
+&#x20; \<img src="[https://img.shields.io/badge/Status-Live-success?style=for-the-badge](https://img.shields.io/badge/Status-Live-success?style=for-the-badge)" alt="Live"/>
+&#x20; \<img src="[https://img.shields.io/badge/Currency-PKR-0F766E?style=for-the-badge](https://img.shields.io/badge/Currency-PKR-0F766E?style=for-the-badge)" alt="PKR"/>
+\</p>
 
 ---
 
-## 🚀 Project Overview
+## 01 — Overview
 
-**SaqibKart** is a full-stack e-commerce web application developed using the MERN stack (MongoDB, Express.js, React.js, and Node.js).
+**SaqibKart** is a full-stack e-commerce application designed to deliver a convenient online shopping experience with an integrated administration system.
 
-The platform provides a customer shopping experience along with an administration system for managing products, customers, orders, payments, and reviews.
+Built using the MERN stack, the application combines a React-based storefront, an Express and Node.js backend, and a MongoDB database.
 
-The application is deployed on Render and uses MongoDB Atlas for cloud database management.
+The platform is designed around Pakistan-focused shopping requirements, including PKR pricing, Cash on Delivery, and an Easypaisa payment-reference workflow.
 
-## ✨ Key Features
+## 02 — Core Features
 
-### 🛒 Customer Shopping Experience
-- Browse and explore available products.
-- View product details, images, prices, and ratings.
+### Customer Experience
+
+- Browse the product catalog.
+- Explore detailed product information.
 - Add products to the shopping cart.
-- Manage cart quantities and items.
-- Register and securely log in.
-- Place and track orders.
-- View order status and order history.
-- Submit product reviews after successful delivery.
+- Manage cart items and quantities.
+- Register and authenticate securely.
+- Complete the checkout process.
+- Place and track customer orders.
+- View order history.
+- Submit verified product reviews after delivery.
 
-### 🔐 Admin Management
-- Admin authentication and protected access.
-- Dashboard for managing store operations.
+### Administration
+
+- Protected administrator authentication.
+- Centralized administration dashboard.
 - Product and catalog management.
 - Customer management.
-- Order management and fulfillment updates.
-- Payment verification workflow.
-- Review moderation.
-- Notifications for new customers, orders, and reviews.
+- Order management and fulfillment.
+- Payment-reference verification.
+- Product review moderation.
+- Notifications for new customers, orders and reviews.
 
-### 💳 Shopping & Order Rules
-- Currency: Pakistani Rupee (PKR).
-- Delivery charges: PKR 250 below PKR 2,000.
-- Free delivery on orders of PKR 2,000 or above.
-- Cash on Delivery (COD) and Easypaisa reference workflow.
-- Customers can cancel orders before fulfillment progresses beyond confirmation.
-- Reviews are restricted to customers with delivered orders containing the reviewed product.
+### Order Management
 
-## 🧰 Technology Stack
+The application supports the following order lifecycle:
 
-| Technology | Purpose |
-|---|---|
-| React.js | Frontend user interface |
-| Vite | Frontend development and build |
-| Node.js | Backend runtime |
-| Express.js | REST API and server |
-| MongoDB Atlas | Cloud database |
-| Mongoose | Database modeling |
-| JWT | Authentication |
-| bcryptjs | Password hashing |
-| Axios | API communication |
-| Render | Application deployment |
+`Confirmed → Processing → Shipped → Out for Delivery → Delivered`
 
-## 🏗️ Project Architecture
+Customers can cancel orders before fulfillment progresses beyond confirmation.
+
+Reviews are accepted only for products included in delivered orders, with one review per customer/product enforced by the backend.
+
+## 03 — Technology Stack
+
+| Layer             | Technologies        |
+| ----------------- | ------------------- |
+| Frontend          | React.js, Vite      |
+| Backend           | Node.js, Express.js |
+| Database          | MongoDB Atlas       |
+| ODM               | Mongoose            |
+| Authentication    | JSON Web Token      |
+| Password Security | bcryptjs            |
+| API Requests      | Axios               |
+| Deployment        | Render              |
+| Version Control   | Git, GitHub         |
+
+## 04 — Application Architecture
+
+```text
+                    SAQIBKART
+                        |
+          +-------------+-------------+
+          |                           |
+     CUSTOMER UI                 ADMIN PANEL
+          |                           |
+          +-------------+-------------+
+                        |
+                  React + Vite
+                        |
+                    Axios API
+                        |
+                 Express.js Server
+                        |
+              Node.js Backend Routes
+                        |
+                  Mongoose ODM
+                        |
+                  MongoDB Atlas
+```
+
+The Express server also serves the production-built React application, allowing the frontend and backend to run through one Render web service.
+
+## 05 — Pakistan-Focused Shopping Rules
+
+| Feature         | Business Rule                        |
+| --------------- | ------------------------------------ |
+| Currency        | PKR                                  |
+| Tax             | PKR 0                                |
+| Delivery Fee    | PKR 250 below PKR 2,000              |
+| Free Delivery   | Orders of PKR 2,000 or above         |
+| Payment Methods | COD and Easypaisa reference workflow |
+| Market          | Pakistan                             |
+
+## 06 — Project Structure
 
 ```text
 saqibkart-ecommerce/
 │
-├── client/                  # React frontend
+├── client/
 │   ├── public/
-│   │   └── images/          # Product images
+│   │   └── images/
 │   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
 │   │   ├── api/
-│   │   └── ...
+│   │   ├── components/
+│   │   └── pages/
 │   └── package.json
 │
-├── server/                  # Node.js backend
+├── server/
 │   ├── config/
+│   ├── controllers/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
 │   ├── seed/
-│   ├── controllers/
 │   └── server.js
 │
 ├── .gitignore
@@ -93,27 +143,31 @@ saqibkart-ecommerce/
 └── README.md
 ```
 
-## ⚙️ Installation & Local Setup
+## 07 — Getting Started
 
-### 1. Clone the Repository
+### Prerequisites
+
+- Node.js and npm
+- MongoDB Atlas account or local MongoDB
+- Git
+
+### Step 1: Clone the repository
 
 ```bash
 git clone https://github.com/SaqibAnwar56/saqibkart-ecommerce.git
 cd saqibkart-ecommerce
 ```
 
-### 2. Install Backend Dependencies
+### Step 2: Install backend dependencies
 
 ```bash
 cd server
 npm install
 ```
 
-### 3. Configure Backend Environment
+### Step 3: Configure environment variables
 
-Create a `.env` file inside the `server` directory using the provided `.env.example` as a reference.
-
-Configure your private environment variables, including:
+Create a `.env` file inside the `server` directory using `.env.example` as a reference.
 
 ```env
 MONGO_URI=your_mongodb_connection_string
@@ -121,114 +175,106 @@ JWT_SECRET=your_private_jwt_secret
 PORT=5000
 ```
 
-Never publish your actual credentials.
+Use your own secure credentials. Never publish actual secrets.
 
-### 4. Seed the Database
+### Step 4: Seed the database
 
-For a fresh local database, run:
+For a fresh development database:
 
 ```bash
 npm run seed
 ```
 
-### 5. Start the Backend
+### Step 5: Start the backend
 
 ```bash
 npm start
 ```
 
-The backend runs locally on:
+Backend:
 
 `http://localhost:5000`
 
-### 6. Install Frontend Dependencies
+### Step 6: Install frontend dependencies
 
-Open another terminal:
+Open a second terminal:
 
 ```bash
 cd client
 npm install
 ```
 
-### 7. Configure Frontend
-
-Create the frontend environment file using the appropriate example and configure:
+Create the frontend environment configuration:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-### 8. Start the Frontend
+### Step 7: Start the frontend
 
 ```bash
 npm run dev
 ```
 
-The frontend runs locally on:
+Frontend:
 
 `http://localhost:5173`
 
-## ☁️ Deployment
+## 08 — Production Deployment
 
-SaqibKart is deployed using **Render** with MongoDB Atlas as its cloud database.
+SaqibKart is deployed on Render, with MongoDB Atlas providing cloud database services.
 
-| Component | Platform |
-|---|---|
-| Frontend | Render |
-| Backend API | Render |
-| Database | MongoDB Atlas |
-| Source Code | GitHub |
+| Service             | Platform               |
+| ------------------- | ---------------------- |
+| Application Hosting | Render                 |
+| Frontend Delivery   | Express static hosting |
+| Backend API         | Render                 |
+| Cloud Database      | MongoDB Atlas          |
+| Source Repository   | GitHub                 |
 
-The Express server serves the built React frontend and handles API requests through the same deployed service.
-
-### Production Build
+**Production build command**
 
 ```bash
-npm install --prefix server
-npm install --include=dev --prefix client
+npm install --prefix server &&
+npm install --include=dev --prefix client &&
 npm run build --prefix client
 ```
 
-### Start Production Server
+**Production start command**
 
 ```bash
 npm start --prefix server
 ```
 
-Configure production environment variables through the Render dashboard. Do not commit private credentials.
+Production environment variables must be configured privately through the hosting dashboard.
 
-## 🔒 Security
+## 09 — Security Practices
 
-- Passwords are hashed using bcryptjs.
-- Authentication uses JSON Web Tokens.
-- Protected routes restrict unauthorized access.
-- Environment variables are used for private configuration.
-- Sensitive credentials should never be committed to GitHub.
+- Password hashing using bcryptjs.
+- JWT-based authentication.
+- Protected administrator routes.
+- Environment-based secret management.
+- Server-side validation of order and review rules.
+- Sensitive configuration excluded from version control.
 
-## 🔮 Future Improvements
+## 10 — Future Development
 
-- Online payment gateway integration.
-- Enhanced product recommendations.
-- Advanced sales analytics.
-- Improved search and filtering.
-- Additional performance and security improvements.
+Potential areas for further development include:
 
-## 👨‍💻 Developer
+- Integrated online payment gateway.
+- Advanced sales and business analytics.
+- Enhanced product discovery and filtering.
+- Personalized product recommendations.
+- Further performance and security enhancements.
 
-**Saqib Anwar**
+## 11 — Project Links
 
-Full-Stack Web Development Project
-
-- GitHub: [SaqibAnwar56](https://github.com/SaqibAnwar56)
-- Repository: [SaqibKart Ecommerce](https://github.com/SaqibAnwar56/saqibkart-ecommerce)
-- Live Project: [SaqibKart](https://ecommercesaqibkart.onrender.com/)
+| Resource          | Link                                                               |
+| ----------------- | ------------------------------------------------------------------ |
+| Live Website      | [SaqibKart](https://ecommercesaqibkart.onrender.com/)              |
+| GitHub Repository | [Source Code](https://github.com/SaqibAnwar56/saqibkart-ecommerce) |
+| Developer Profile | [SaqibAnwar56](https://github.com/SaqibAnwar56)                    |
 
 ---
 
-<p align="center">
-  <strong>🛍️ SaqibKart — Making Online Shopping Simple.</strong>
-</p>
-
-<p align="center">
-  Built with ❤️ using the MERN Stack.
-</p>
+\<p align="center">   \<strong>SAQIBKART\</strong>   \<br/>   \<em>Shop Smart. Shop with Confidence.\</em>   \<br/>\<br/>   Built with dedication using the MERN Stack. \</p>
