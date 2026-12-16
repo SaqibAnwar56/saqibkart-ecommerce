@@ -1,0 +1,15 @@
+﻿node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+coverage/
+.DS_Store
+Thumbs.db
+*.log
+server/seed/products.backup.js
+server/fix-three-images.mjs
+server/update-images.mjs
+node test-mongodb.js
+test-mongodb.js
