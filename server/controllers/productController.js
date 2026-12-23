@@ -32,7 +32,7 @@ const getAdminProducts = asyncHandler(async (req, res) => {
   const pageSize = Math.min(Number(req.query.limit) || 100, 100);
   const page = Math.max(Number(req.query.pageNumber) || 1, 1);
   const keyword = req.query.keyword
-    ? { name: { $regex: req.query.keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\// @desc  Fetch single product"), $options: "i" } }
+    ? { name: { $regex: req.query.keyword, $options: "i" } }
     : {};
   const category = req.query.category ? { category: req.query.category } : {};
   const filter = { ...keyword, ...category };
