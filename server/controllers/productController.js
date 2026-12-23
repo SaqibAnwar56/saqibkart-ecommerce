@@ -16,6 +16,25 @@ const getProducts = asyncHandler(async (req, res) => {
 
   const category = req.query.category ? { category: req.query.category } : {};
 
+  const filter = { ...keyword, ...category, isDeleted: { $ne: true } };
+
+  const count = await Product.countDocuments(filter);
+  const products = await Product.find(filter)
+    .limit(pageSize)
+    .skip(pageSize * (page - 1))
+    .sort({ createdAt: -1 });
+
+  res.json({ products, page, pages: Math.ceil(count / pageSize), count });
+});
+
+
+const getAdminProducts = asyncHandler(async (req, res) => {
+  const pageSize = Math.min(Number(req.query.limit) || 100, 100);
+  const page = Math.max(Number(req.query.pageNumber) || 1, 1);
+  const keyword = req.query.keyword
+    ? { name: { $regex: req.query.keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\// @desc  Fetch single product"), $options: "i" } }
+    : {};
+  const category = req.query.category ? { category: req.query.category } : {};
   const filter = { ...keyword, ...category };
 
   const count = await Product.countDocuments(filter);
@@ -32,7 +51,7 @@ const getProducts = asyncHandler(async (req, res) => {
 // @access Public
 const getProductById = asyncHandler(async (req, res) => {
   const product = await Product.findById(req.params.id);
-  if (product) {
+  if (product && !product.isDeleted) {
     res.json(product);
   } else {
     res.status(404);
@@ -48,6 +67,7 @@ const createProduct = asyncHandler(async (req, res) => {
 
   const product = new Product({
     name: name || "Sample name",
+    isDeleted: false,
     price: price || 0,
     user: req.user._id,
     image: image || "/images/sample.jpg",
@@ -90,12 +110,26 @@ const updateProduct = asyncHandler(async (req, res) => {
 const deleteProduct = asyncHandler(async (req, res) => {
   const product = await Product.findById(req.params.id);
   if (product) {
-    await Product.deleteOne({ _id: product._id });
-    res.json({ message: "Product removed" });
+    product.isDeleted = true;
+    await product.save();
+    res.json({ message: "Product archived" });
   } else {
     res.status(404);
     throw new Error("Product not found");
   }
+});
+
+
+const restoreProduct = asyncHandler(async (req, res) => {
+  const product = await Product.findById(req.params.id);
+  if (!product) {
+    res.status(404);
+    throw new Error("Product not found");
+  }
+
+  product.isDeleted = false;
+  await product.save();
+  res.json({ message: "Product restored", product });
 });
 
 // @desc  Create new review
@@ -201,11 +235,13 @@ const deleteProductReview = asyncHandler(async (req, res) => {
 
 export {
   getProducts,
+  getAdminProducts,
   getAllReviews,
   deleteProductReview,
   getProductById,
   createProduct,
   updateProduct,
   deleteProduct,
+  restoreProduct,
   createProductReview,
 };

@@ -1,10 +1,12 @@
 import express from "express";
 import {
   getProducts,
+  getAdminProducts,
   getProductById,
   createProduct,
   updateProduct,
   deleteProduct,
+  restoreProduct,
   createProductReview,
   getAllReviews,
   deleteProductReview,
@@ -14,7 +16,9 @@ import { protect, admin } from "../middleware/authMiddleware.js";
 const router = express.Router();
 
 router.route("/").get(getProducts).post(protect, admin, createProduct);
+router.get("/admin", protect, admin, getAdminProducts);
 router.get("/reviews", protect, admin, getAllReviews);
+router.patch("/:id/restore", protect, admin, restoreProduct);
 router
   .route("/:id")
   .get(getProductById)

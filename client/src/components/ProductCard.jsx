@@ -21,7 +21,7 @@ const ProductCard = ({ product, priority = false }) => {
   return (
     <article className="product-card group">
       <Link to={`/product/${product._id}`} className="block overflow-hidden rounded-t-2xl">
-        <ProductImage image={product.image} alt={product.name} width={640} priority={priority} />
+        <ProductImage image={product.image} productName={product.name} alt={product.name} width={640} priority={priority} />
       </Link>
       <div className="p-4 sm:p-5">
         <div className="text-xs font-semibold uppercase tracking-wide text-primary mb-1">{product.category}</div>

@@ -16,10 +16,17 @@ const realProductImages = {
   "/images/women-jacket.svg": "https://www.logo-madeinnepal.com/wp-content/uploads/2023/10/Y5A6230.jpg",
 };
 
-export const resolveProductImage = (image) => realProductImages[image] || image;
+const productSpecificImages = {
+  "laptop backpack 15-inch": "/images/laptop-backpack-15-inch.jpg",
+};
 
-export const getOptimizedProductImage = (image, width = 640) => {
-  const source = resolveProductImage(image);
+export const resolveProductImage = (image, productName = "") => {
+  const normalizedName = String(productName).trim().toLowerCase();
+  return productSpecificImages[normalizedName] || realProductImages[image] || image;
+};
+
+export const getOptimizedProductImage = (image, width = 640, productName = "") => {
+  const source = resolveProductImage(image, productName);
   if (!source) return "/images/product-fallback.svg";
   try {
     const url = new URL(source, window.location.origin);
