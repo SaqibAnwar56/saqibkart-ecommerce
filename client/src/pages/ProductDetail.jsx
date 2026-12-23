@@ -68,7 +68,7 @@ const ProductDetail = () => {
   return (
     <div className="store-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10">
       <div className="product-detail-shell grid lg:grid-cols-2 gap-10">
-      <ProductImage image={product.image} alt={product.name} width={900} priority className="product-detail-image" />
+      <ProductImage image={product.image} productName={product.name} alt={product.name} width={900} priority className="product-detail-image" />
 
       <div className="product-detail-info">
         <span className="eyebrow">SAQIBKART · {product.category}</span>

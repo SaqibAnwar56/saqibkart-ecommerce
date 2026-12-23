@@ -3,8 +3,8 @@ import { getOptimizedProductImage } from "../utils/productImages";
 
 const fallback = "/images/product-fallback.svg";
 
-export default function ProductImage({ image, alt = "Product", className = "", width = 640, priority = false }) {
-  const src = useMemo(() => getOptimizedProductImage(image, width), [image, width]);
+export default function ProductImage({ image, productName = "", alt = "Product", className = "", width = 640, priority = false }) {
+  const src = useMemo(() => getOptimizedProductImage(image, width, productName), [image, width, productName]);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
 

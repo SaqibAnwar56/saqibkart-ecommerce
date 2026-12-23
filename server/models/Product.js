@@ -22,6 +22,7 @@ const productSchema = new mongoose.Schema(
     rating: { type: Number, required: true, default: 0 },
     numReviews: { type: Number, required: true, default: 0 },
     reviews: [reviewSchema],
+    isDeleted: { type: Boolean, default: false, index: true },
   },
   { timestamps: true }
 );
