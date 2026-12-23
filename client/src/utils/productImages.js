@@ -17,7 +17,7 @@ const realProductImages = {
 };
 
 const productSpecificImages = {
-  "laptop backpack 15-inch": "/images/laptop-backpack-15-inch.jpg",
+  "laptop backpack 15-inch": "https://static.wixstatic.com/media/13219c_5b91273412444b4f807ec8920b4d593a~mv2.jpg/v1/fit/w_900%2Ch_900%2Cq_90/file.jpg",
 };
 
 export const resolveProductImage = (image, productName = "") => {
